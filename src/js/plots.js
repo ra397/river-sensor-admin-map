@@ -100,6 +100,10 @@ async function renderActivePlot() {
         ? await getBatteryReportData(currentObservatoryId, yearsBack)
         : await getReportData(activePlot, currentObservatoryId, startDate, endDate);
 
+    data.map(d => {
+        d.validtime = new Date(d.validtime);
+    });
+
     await Plotly.newPlot(activePlot, buildTraces(config, data), buildLayout(config, [toDateStr(plotRangeDates.startDate), toDateStr(plotRangeDates.endDate)]), {
         displayModeBar: false,
         responsive: true,
