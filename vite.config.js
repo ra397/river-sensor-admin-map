@@ -2,6 +2,9 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
     base: '/map/',
+    build: {
+        assetsInlineLimit: (filePath) => filePath.endsWith('.svg') ? false : undefined,
+    },
     server: {
         proxy: {
             '/api2': {

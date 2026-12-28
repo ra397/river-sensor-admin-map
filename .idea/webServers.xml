@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="83b11a64-f03c-4d5e-8f32-1809789bc15a" name="s-iihr83">
+        <fileTransfer rootFolder="/iihr/www/html/map-view" accessType="SFTP" host="s-iihr83.iihr.uiowa.edu" port="22" sshConfigId="9b6267e7-7f5e-4cd2-813e-dbf449f983d0" sshConfig="ralaya@s-iihr83.iihr.uiowa.edu:22 key" keyPair="true">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

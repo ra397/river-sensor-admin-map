@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="shortcut icon" href="//uiowa.edu/profiles/custom/sitenow/assets/favicon.ico">
+        <title>stream-sensor-network-administration-map</title>
+      <script type="module" crossorigin src="/map/assets/index-KoBDmyfo.js"></script>
+      <link rel="stylesheet" crossorigin href="/map/assets/index-DH5hedNF.css">
+    </head>
+    <body>
+        <div id="main-view">
+            <div id="app-body">
+                <div id="sidebar" class="collapsed">
+                    <div class="sidebar-content">
+                        <div class="sidebar-section">
+                            <label for="search-input"></label>
+                            <input type="search" id="search-input" placeholder="Search...">
+                        </div>
+
+                        <div class="sidebar-section">
+                            <div id="filter-groups"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="map">
+                    <span id="sidebar-toggle" class="icon-group-item sidebar-toggle" title="Filter">
+                        <img src="/map/assets/filter-BhXqYYAh.png" alt="Filter">
+                    </span>
+                    <div class="icon-group popup-control">
+                        <label class="icon-group-item" title="Plots">
+                            <input type="checkbox" name="plots">
+                            <svg class="icon"><use href="/map/assets/svgs-CskrsMy6.svg#plot"></use></svg>
+                        </label>
+
+                        <label class="icon-group-item" title="Street View">
+                            <input type="checkbox" name="panorama">
+                            <svg class="icon"><use href="/map/assets/svgs-CskrsMy6.svg#360"></use></svg>
+                        </label>
+                    </div>
+
+                    <div class="icon-group color-control">
+                        <label class="icon-group-item" title="Voltage">
+                            <input type="checkbox" name="markers-colorBy" data-colorBy="voltage">
+                            <svg class="icon"><use href="/map/assets/svgs-CskrsMy6.svg#battery"></use></svg>
+                        </label>
+
+<!--                        <label class="icon-group-item" title="Firmware">-->
+<!--                            <input type="checkbox" name="markers-colorBy" data-colorBy="firmware_version">-->
+<!--                            <svg class="icon"><use href="/src/assets/icons/svgs.svg#firmware"></use></svg>-->
+<!--                        </label>-->
+
+                        <label class="icon-group-item" title="Activity">
+                            <input type="checkbox" name="markers-colorBy" data-colorBy="no_packet_days">
+                            <svg class="icon"><use href="/map/assets/svgs-CskrsMy6.svg#packet"></use></svg>
+                        </label>
+                    </div>
+
+                    <div class="icon-group usgs-toggle">
+                        <label class="icon-group-item" title="USGS">
+                            <input type="checkbox" name="usgs-toggle">
+                            <svg class="icon"><use href="/map/assets/svgs-CskrsMy6.svg#usgs"></use></svg>
+                        </label>
+                    </div>
+
+                    <div class="map-style-control">
+                        <span class="icon-group-item map-style-toggle" title="Map Style">
+                            <svg class="icon"><use href="/map/assets/svgs-CskrsMy6.svg#map"></use></svg>
+                        </span>
+                        <div class="map-style-menu">
+                            <div class="map-style-option" data-style="standard">Standard</div>
+                            <div class="map-style-option" data-style="satellite">Satellite</div>
+                            <div class="map-style-option" data-style="light">Light</div>
+                            <div class="map-style-option" data-style="dark">Dark</div>
+                        </div>
+                    </div>
+
+                    <div id="legend"></div>
+
+                    <div id="plot-container" class="draggable">
+                        <span class="close-button">✕</span>
+                        <div class="toggle-container"></div>
+                        <div class="plotly-body"></div>
+                    </div>
+
+                    <div id="usgs-plot-container" class="draggable hidden">
+                        <div id="usgs-plot-title"></div>
+                    </div>
+
+                    <div id="pano-container" class="draggable hidden">
+                        <span class="close-button">✕</span>
+                        <div id="pano"></div>
+                    </div>
+
+                    <div id="renderObservatoryContainer" class="draggable hidden">
+                        <span class="close-button">✕</span>
+                    </div>
+
+                    <div id="login-container" class="pop-up-container hidden">
+                        <span class="close-button">X</span>
+                        <form id="login-form">
+                            <h2>Login</h2>
+                            <label for="login-email"></label><input type="email" id="login-email" placeholder="Email" required />
+                            <label for="login-password"></label><input type="password" id="login-password" placeholder="Password" required />
+                            <button type="submit" class="btn submit-btn login-btn">Login</button>
+                            <span id="forgot-password-link" class="link">Forgot password?</span>
+                        </form>
+                    </div>
+
+                    <div id="forgot-password-container" class="pop-up-container hidden">
+                        <span class="close-button">X</span>
+                        <div id="forgot-password-form">
+                            <h2>Reset Password</h2>
+                            <label for="forgot-email"></label><input type="email" id="forgot-email" placeholder="Email" required />
+                            <button type="button" id="get-otp-btn" class="btn submit-btn login-btn">Get One-Time Code</button>
+                            <span class="link back-to-login">Back to login</span>
+                        </div>
+                    </div>
+
+                    <div id="new-password-container" class="pop-up-container hidden">
+                        <span class="close-button">X</span>
+                        <div id="new-password-form">
+                            <h2>Reset Password</h2>
+                            <label for="reset-email"></label><input type="email" id="reset-email" placeholder="Email" autocomplete="off" required />
+                            <label for="reset-otp"></label><input type="text" id="reset-otp" placeholder="One-Time Code" autocomplete="one-time-code" required />
+                            <label for="reset-password"></label><input type="password" id="reset-password" placeholder="New Password" autocomplete="new-password" required />
+                            <label for="reset-password-confirm"></label><input type="password" id="reset-password-confirm" placeholder="Confirm New Password" autocomplete="new-password" required />
+                            <button type="button" id="reset-password-btn" class="btn submit-btn login-btn">Reset Password</button>
+                            <span class="link back-to-login">Back to login</span>
+                        </div>
+                    </div>
+
+                    <div id="manageTickets" class="modal pop-up-container draggable hidden">
+                        <div class="modal-header">
+                            <span class="modal-title">Manage Tickets</span>
+                            <span class="close-button">X</span>
+                        </div>
+                        <div class="modal-body">
+                            <div class="modal-row">
+                                <label class="modal-label">Bridge<input name="observatory" class="modal-input" type="text" readonly></label>
+                            </div>
+
+                            <div class="manage-list"></div>
+
+                            <div class="manage-form-title"></div>
+                            <div class="modal-row">
+                                <label class="modal-label">Problem<textarea name="problem" class="modal-input"></textarea></label>
+                            </div>
+                            <div class="modal-row">
+                                <label class="modal-label">Assigned to
+                                    <select name="assignee" class="modal-input" data-prefill="maintenanceCrew"></select>
+                                </label>
+                                <label class="modal-label">Status <select name="status" class="modal-input" data-mode="edit" data-prefill="ticketStatus"><option value="assigned">assigned</option><option value="suspended">suspended</option><option value="done">done</option></select></label>
+                            </div>
+                            <div class="modal-row">
+                                <label class="modal-label">Notes <input name="notes" class="modal-input" type="text"></label>
+                            </div>
+
+                            <div class="manage-message hidden"></div>
+
+                            <div class="modal-actions">
+                                <!-- Existing buttons (visible when NOT confirming) -->
+                                <button class="secondary reset-btn">Reset</button>
+                                <button class="primary submit-btn" disabled="">Save</button>
+
+                                <!-- Confirm buttons (visible only when confirming) -->
+                                <button class="secondary cancel-btn">Cancel</button>
+                                <button class="primary approve-btn">Approve</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="manageNotifications" class="modal pop-up-container draggable hidden">
+                        <div class="modal-header">
+                            <span class="modal-title">Manage Notifications</span>
+                            <span class="close-button">X</span>
+                        </div>
+                        <div class="modal-body">
+<!--                            <div class="modal-row">-->
+<!--                                <label class="modal-label">Bridge<input name="observatory" class="modal-input" type="text" readonly></label>-->
+<!--                            </div>-->
+
+                            <div class="manage-list"></div>
+
+                            <div class="manage-form-title"></div>
+                            <div class="modal-row">
+                                <label class="modal-label">Threshold (cm)<input name="threshold" class="modal-input" type="number" step="0.01" placeholder="e.g. 245.50"></label>
+                                <label class="modal-label">Repeat At Most Every
+                                    <select name="buffer_hours" class="modal-input"></select>
+                                </label>
+                            </div>
+
+                            <div class="manage-message hidden"></div>
+
+                            <div class="modal-actions">
+                                <!-- Existing buttons (visible when NOT confirming) -->
+                                <button class="secondary reset-btn">Reset</button>
+                                <button class="primary submit-btn" disabled="">Save</button>
+
+                                <!-- Confirm buttons (visible only when confirming) -->
+                                <button class="secondary cancel-btn">Cancel</button>
+                                <button class="primary approve-btn">Approve</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="toast-container"></div>
+    </body>
+</html>

@@ -31,11 +31,6 @@
     display: none;
 }
 
-.icon-group img {
-    height: 35px;
-    aspect-ratio: 1;
-}
-
 .icon-group-item:has(input[type="checkbox"]:checked) {
     outline-color: var(--light-blue);
     background: #e8f1ff;

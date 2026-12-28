@@ -133,3 +133,8 @@ button:disabled {
 .link:hover {
     text-decoration: #0D19FDFF;
 }
+
+.icon {
+    height: 35px;
+    aspect-ratio: 1;
+}

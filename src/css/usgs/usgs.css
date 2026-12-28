@@ -4,18 +4,26 @@
 }
 
 #usgs-plot-title {
-    position: relative;
     z-index: 1;
-
+    position: relative;
     height: 1em;
     line-height: 1em;
-
     display: inline-flex;
-    flex-direction: row;
+    width: calc(100% - 1.6em - 1ch);
+    padding: 0 1.6em 0 1ch;
+}
 
-    width: 100%;
 
-    justify-content: center;
+#usgs-plot-title a {
+    text-align: center;
+}
 
-    gap: 1ch;
+#usgs-plot-title span {
+    flex: 1 1 auto;
+    min-width: 0;            /* key: lets the flex item shrink below its content width */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    text-align: center;
 }

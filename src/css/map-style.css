@@ -12,9 +12,8 @@
     cursor: pointer;
 }
 
-.map-style-toggle img {
+.map-style-toggle .icon {
     width: 35px;
-    aspect-ratio: 1;
     color: #666;
 }
 
