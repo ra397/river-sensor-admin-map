@@ -21,8 +21,8 @@ checkboxes.forEach(cb => {
 export const colorByConfig = {
     voltage: {
         title: 'Voltage',
-        colors: ['#00aa22', '#577018', '#725e15', '#b5320d', '#fe0104'],
-        ticks: ['', '10', '11', '12', '13', ''].reverse()
+        colors: ['#00aa22', '#577018', '#725e15', '#94480f', '#b5320d', '#fe0104'],
+        ticks: ['', '11.5', '11.9', '12.2', '12.5', '13', ''].reverse()
     },
     firmware_version: {
         title: 'Firmware',
