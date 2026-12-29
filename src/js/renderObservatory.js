@@ -21,6 +21,7 @@ const FIELD_LABELS = [
     { key: 'updown', label: 'Up/Down' },
     { key: 'latest_observation', label: 'Latest Observation' },
     { key: 'no_packet_days', label: 'Days Without Packet' },
+    { key: 'reboot', label: 'Reboot' },
     { key: 'cooperator', label: 'Cooperator' },
     { key: 'public_note', label: 'Public Note' },
 ];
@@ -55,6 +56,8 @@ export async function renderObservatoryInfoWindow(container, observatory, authRe
             if (field.key === 'latest_observation') {
                 const dt = new Date(value);
                 valueEl.textContent = dt.toLocaleString();
+            } else if (field.key === 'reboot') {
+                valueEl.textContent = `${value}/${observatory.latest_reboot ?? '-'}`;
             } else {
                 valueEl.textContent = String(value);
             }

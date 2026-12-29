@@ -34,6 +34,11 @@ export const colorByConfig = {
         colors: ['#00FF00', '#FF9F1C', '#FF0000'].reverse(),
         ticks: ['', '7', '14', ''].reverse()
     },
+    reboot: {
+        title: 'Reboots',
+        colors: ['#00FF00', '#FFD60A', '#FF9F1C', '#FF0000'].reverse(),
+        ticks: ['', '1', '5', '20', ''].reverse()
+    },
 }
 
 export function getColor(value, config) {

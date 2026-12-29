@@ -58,19 +58,21 @@ export async function request(name, { pathParams = {}, queryParams = {}, body = 
 }
 
 export async function getObservatoryData() {
-    const [observatories, sensors, latestObs, voltages, noPacketDays, tickets] = await Promise.all([
+    const [observatories, sensors, latestObs, voltages, noPacketDays, tickets, reboots] = await Promise.all([
         request('observatories'),
         request('sensors'),
         request('latest_observation'),
         request('daily_min_voltage'),
         request('no_packet_days'),
         request('active_tickets'),
+        request('reboot'),
     ]);
 
     const sensorBySid       = Object.fromEntries(sensors.map(s => [s.sid, s]));
     const latestObsByOid    = Object.fromEntries(latestObs.map(o => [o.oid, o]));
     const voltageBySid      = Object.fromEntries(voltages.map(v => [v.sid, v]));
     const noPacketDaysByOid = Object.fromEntries(noPacketDays.map(o => [o.oid, o]));
+    const rebootByOid       = Object.fromEntries(reboots.map(r => [r.oid, r]));
     const ticketsByObsName  = tickets.reduce((acc, t) => {
         const { observatory, sensor_id, ...rest } = t;
         (acc[observatory] ??= []).push(rest);
@@ -92,6 +94,8 @@ export async function getObservatoryData() {
             voltage: voltage?.minV_14 ?? null,
             latest_observation: latestObsByOid[obs.oid]?.dt_time ?? null,
             no_packet_days: noPacketDays ?? null,
+            reboot: rebootByOid[obs.oid]?.reboot ?? null,
+            latest_reboot: rebootByOid[obs.oid]?.latest_reboot ?? null,
             tickets: ticketsByObsName[obs.name] ?? [],
         };
     });

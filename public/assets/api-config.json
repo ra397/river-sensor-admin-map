@@ -20,6 +20,10 @@
       "method": "GET",
       "endpoint": "/packets/no-packet-days"
     },
+    "reboot": {
+      "method": "GET",
+      "endpoint": "/packets/reboot"
+    },
     "active_tickets": {
       "method": "GET",
       "endpoint": "/tickets/active"
